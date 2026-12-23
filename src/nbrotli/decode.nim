@@ -667,7 +667,9 @@ proc ensureRingBuffer(state: var DecoderState): bool =
 
 # ---------- Main decompression one-shot ----------
 
-proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
+proc brotliDecompressImpl(data: openArray[byte]; dst: var seq[byte]): int =
+  ## Borrowed-input decode into caller-owned dst (length reset,
+  ## capacity retained). Returns bytes written.
   var state = initDecoderStateBorrowed(data)
   var br = state.br
   var supportsLargeWindow = true
@@ -708,8 +710,7 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
   # block type rings init - C initializes to [1,0] per type, persists across metablocks
   state.blockTypesRb = [1,0,1,0,1,0]
   # main loop
-  var output = newSeq[byte]()
-  output.setLen(0)
+  dst.setLen(0)
   var isLast = false
   while not isLast:
     # decode metablock length
@@ -778,7 +779,7 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
         if not br.safeReadBits(1, isUncompressed):
           raiseBrotli(ErrFormatExuberantNibble, "uncompressed")
         if isUncompressed == 1:
-          # uncompressed block: align to byte, copy raw bytes to output via ring
+          # uncompressed block: align to byte, copy raw bytes to dst via ring
           calculateRingBufferSize(state, 1 shl state.windowBits, blockLen, false)
           discard ensureRingBuffer(state)
           if not br.jumpToByteBoundary():
@@ -789,19 +790,19 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
           # ensure enough bytes
           if br.nextIn + blockLen > br.lastIn:
             raiseBrotli(ErrFormatExuberantNibble, "uncompressed size")
-          # copy to ring and output (bulk)
-          # bulk path when ring contiguous and output pre-reserved
+          # copy to ring and dst (bulk)
+          # bulk path when ring contiguous and dst pre-reserved
           let dstPos = state.ringPos and state.ringMask
           let ringContig = (dstPos + blockLen) <= state.ringSize
           if ringContig and br.bitPos == 0:
-            # Use SIMD bulk copy for both ring and output
-            let outPos = output.len
-            output.setLen(outPos + blockLen)
+            # Use SIMD bulk copy for both ring and dst
+            let outPos = dst.len
+            dst.setLen(outPos + blockLen)
             if br.isBorrowed:
-              copyMemSimd(addr output[outPos], addr br.borrowed[br.nextIn], blockLen)
+              copyMemSimd(addr dst[outPos], addr br.borrowed[br.nextIn], blockLen)
               copyMemSimd(addr state.ring[dstPos], addr br.borrowed[br.nextIn], blockLen)
             else:
-              copyMemSimd(addr output[outPos], addr br.input[br.nextIn], blockLen)
+              copyMemSimd(addr dst[outPos], addr br.input[br.nextIn], blockLen)
               copyMemSimd(addr state.ring[dstPos], addr br.input[br.nextIn], blockLen)
             br.nextIn += blockLen
             state.ringPos += blockLen
@@ -809,7 +810,7 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
             for i in 0..<blockLen:
               let b = br.getByte(br.nextIn); br.nextIn.inc
               state.ring[state.ringPos and state.ringMask] = b
-              output.add(b)
+              dst.add(b)
               state.ringPos.inc
           if state.ringPos >= state.maxBackwardDistance:
             state.maxDistance = state.maxBackwardDistance
@@ -979,9 +980,9 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
               litSym = dec.decodeSymbol(br)
           state.blockLens[0].dec
           let b = litSym.uint8
-          # write to ring and output
+          # write to ring and dst
           state.ring[state.ringPos and state.ringMask] = b
-          output.add(b)
+          dst.add(b)
           state.ringPos.inc
           prevByte2 = prevByte1
           prevByte1 = b
@@ -1062,7 +1063,7 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
         for i in 0..<written:
           let b = dstTmp[i]
           state.ring[state.ringPos and state.ringMask] = b
-          output.add(b)
+          dst.add(b)
           state.ringPos.inc
           prevByte2 = prevByte1
           prevByte1 = b
@@ -1081,9 +1082,9 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
         let srcContig = (lzSrc + copyLen) <= state.ringSize
         let dstContig = (lzDst + copyLen) <= state.ringSize
         if distance >= copyLen and srcContig and dstContig:
-          let outPos = output.len
-          output.setLen(outPos + copyLen)
-          copyMemSimd(addr output[outPos], addr state.ring[lzSrc], copyLen)
+          let outPos = dst.len
+          dst.setLen(outPos + copyLen)
+          copyMemSimd(addr dst[outPos], addr state.ring[lzSrc], copyLen)
           copyMemSimd(addr state.ring[lzDst], addr state.ring[lzSrc], copyLen)
           state.ringPos += copyLen
           # update prev bytes for context
@@ -1099,7 +1100,7 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
             let srcPos = (state.ringPos - distance) and state.ringMask
             let b = state.ring[srcPos]
             state.ring[state.ringPos and state.ringMask] = b
-            output.add(b)
+            dst.add(b)
             state.ringPos.inc
             prevByte2 = prevByte1
             prevByte1 = b
@@ -1107,9 +1108,18 @@ proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
       # end while
     # next meta block
     state.br = br
-    # update output handling already via ringPos
+    # update dst handling already via ringPos
     discard
-  return output
+  return dst.len
+
+proc BrotliDecompressBorrowed*(data: openArray[byte]): seq[byte] =
+  result = newSeq[byte]()
+  discard brotliDecompressImpl(data, result)
+
+proc BrotliDecompressInto*(data: openArray[byte]; dst: var seq[byte]): int =
+  ## Borrowed-input decode into reused dst (zero input copies, dst
+  ## capacity retained across calls). Returns bytes written.
+  brotliDecompressImpl(data, dst)
 
 proc BrotliDecompress*(data: openArray[byte]): seq[byte] =
   ## Compatibility wrapper (owned copy). For zero-copy use BrotliDecompressBorrowed.

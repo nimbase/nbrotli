@@ -38,17 +38,23 @@ proc encodeBlockLen(bw: var BitWriter, blockLen: int) =
   for i in 0..<nibbles:
     bw.writeBits(4, ((v shr (i * 4)) and 0xF).uint32)
 
-proc compressStoreImpl(data: openArray[byte], wbits: int): seq[byte] =
+proc compressStoreImpl(data: openArray[byte], wbits: int;
+    dst: var seq[byte]): int =
+  ## Store-encode into caller-owned dst (capacity retained via move
+  ## in/out of the bit writer's buffer). Returns bytes written.
   if wbits < 10 or wbits > 24:
     raise newException(ValueError, "wbits out of range 10..24")
   var bw = initBitWriter()
+  bw.outBuf = move(dst)
+  bw.outBuf.setLen(0) # reuse capacity, reset length
   encodeWindowBits(bw, wbits)
 
   if data.len == 0:
     bw.writeBits(1, 1)
     bw.writeBits(1, 1)
     bw.emitByteBoundaryZeroPad()
-    return bw.toSeq()
+    dst = move(bw.outBuf)
+    return dst.len
 
   var pos = 0
   while pos < data.len:
@@ -66,19 +72,31 @@ proc compressStoreImpl(data: openArray[byte], wbits: int): seq[byte] =
   bw.writeBits(1, 1)
   bw.writeBits(1, 1)
   bw.emitByteBoundaryZeroPad()
-  result = bw.toSeq()
+  dst = move(bw.outBuf)
+  result = dst.len
+
+proc compressStoreInto*(data: openArray[byte]; dst: var seq[byte];
+    wbits = 16): int =
+  ## Store-encode into reused dst (zero input copies; dst capacity
+  ## retained across calls). Returns bytes written.
+  compressStoreImpl(data, wbits, dst)
 
 proc compressStore*(data: openArray[byte], wbits = 16): seq[byte] =
   ## One-shot Store encoder. wbits 10..24 (default 16) — universally decodable.
   ## Each chunk ≤ 64 KiB, emitted as isLast=0 + isUncompressed=1, plus final empty block.
-  compressStoreImpl(data, wbits)
+  result = newSeq[byte]()
+  discard compressStoreImpl(data, wbits, result)
 
 proc compressStore*(data: string, wbits = 16): string =
-  let tmp = compressStoreImpl(toBytes(data), wbits)
+  var tmp: seq[byte] = @[]
+  discard compressStoreImpl(toBytes(data), wbits, tmp)
   result = newString(tmp.len)
-  for i, c in tmp: result[i] = char(c)
+  if tmp.len > 0:
+    copyMem(addr result[0], unsafeAddr tmp[0], tmp.len)
 
 proc compressStoreToString*(data: openArray[byte], wbits = 16): string =
-  let tmp = compressStoreImpl(data, wbits)
+  var tmp: seq[byte] = @[]
+  discard compressStoreImpl(data, wbits, tmp)
   result = newString(tmp.len)
-  for i, c in tmp: result[i] = char(c)
+  if tmp.len > 0:
+    copyMem(addr result[0], unsafeAddr tmp[0], tmp.len)

@@ -22,9 +22,15 @@ proc decompress*(data: openArray[byte]): seq[byte] =
 proc decompress*(data: string): string =
   let b = BrotliDecompress(toBytes(data))
   result = newString(b.len)
-  for i, c in b: result[i] = char(c)
+  if b.len > 0:
+    copyMem(addr result[0], unsafeAddr b[0], b.len)
+
+proc decompressInto*(data: openArray[byte]; dst: var seq[byte]): int =
+  ## Borrowed-input decode into reused dst (zero input copies).
+  BrotliDecompressInto(data, dst)
 
 proc decompressToString*(data: openArray[byte]): string =
   let b = BrotliDecompress(data)
   result = newString(b.len)
-  for i, c in b: result[i] = char(c)
+  if b.len > 0:
+    copyMem(addr result[0], unsafeAddr b[0], b.len)
