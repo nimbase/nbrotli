@@ -40,5 +40,6 @@ nim	decodeContextMap	nbrotli/decode.html#decodeContextMap,BitReader,int,int,seq[
 nim	readBlockLength	nbrotli/decode.html#readBlockLength,BitReader,HuffmanDecoder	proc readBlockLength(br: var BitReader; dec: HuffmanDecoder): int		543
 nim	decodeBlockTypeAndLength	nbrotli/decode.html#decodeBlockTypeAndLength,BitReader,int,HuffmanDecoder,HuffmanDecoder,array[,int],int	proc decodeBlockTypeAndLength(br: var BitReader; maxType: int;\n                         typeDec, lenDec: HuffmanDecoder;\n                         rings: var array[6, int]; typeIdx: int)		552
 nim	buildDistanceLUT	nbrotli/decode.html#buildDistanceLUT,int,int,int,seq[uint8],seq[uint64]	proc buildDistanceLUT(postfixBits, directCodes: int; alphabetLimit: int;\n                 extra: var seq[uint8]; offset: var seq[uint64])		580
-nim	BrotliDecompressBorrowed	nbrotli/decode.html#BrotliDecompressBorrowed,openArray[byte]	proc BrotliDecompressBorrowed(data: openArray[byte]): seq[byte]		670
-nim	BrotliDecompress	nbrotli/decode.html#BrotliDecompress,openArray[byte]	proc BrotliDecompress(data: openArray[byte]): seq[byte]		1114
+nim	BrotliDecompressBorrowed	nbrotli/decode.html#BrotliDecompressBorrowed,openArray[byte]	proc BrotliDecompressBorrowed(data: openArray[byte]): seq[byte]		1115
+nim	BrotliDecompressInto	nbrotli/decode.html#BrotliDecompressInto,openArray[byte],seq[byte]	proc BrotliDecompressInto(data: openArray[byte]; dst: var seq[byte]): int		1119
+nim	BrotliDecompress	nbrotli/decode.html#BrotliDecompress,openArray[byte]	proc BrotliDecompress(data: openArray[byte]): seq[byte]		1124

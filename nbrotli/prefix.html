@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QQQEwksSS9ZWwAAAk1JREFUWMPtll2ITVEUx39nn/O7Y5qR8f05wtCUUr6ZIS++8pEnkZInPImneaCQ5METNdOkeFBKUhMPRIkHKfEuUZSUlGlKPN2TrgfncpvmnntnmlEyq1Z7t89/rf9a6+y99oZxGZf/XeIq61EdtgKXgdXA0xrYAvBjOIF1AI9zvjcC74BSpndrJPkBWDScTF8Aa4E3wDlgHbASaANmVqlcCnwHvgDvgVfAJ+AikAAvgfVZwLnSVZHZaOuKoQi3ZOMi4NkYkpe1p4J7A8BpYAD49hfIy/oqG0+hLomiKP2L5L+1ubn5115S+3OAn4EnwBlgMzCjyt6ZAnQCJ4A7wOs88iRJHvw50HoujuPBoCKwHWiosy8MdfZnAdcHk8dxXFJ3VQbQlCTJvRBCGdRbD4M6uc5glpY3eAihpN5S5w12diSEcCCEcKUO4ljdr15T76ur1FDDLIQQ3qv71EdDOe3Kxj3leRXyk+pxdWnFWod6Wt2bY3de3aSuUHcPBVimHs7mK9WrmeOF6lR1o9qnzskh2ar2qm1qizpfXaPeVGdlmGN5pb09qMxz1Xb1kLqgzn1RyH7JUXW52lr5e/Kqi9qpto7V1atuUzfnARrV7jEib1T76gG2qxdGmXyiekkt1GswPTtek0aBfJp6YySGBfWg2tPQ0FAYgf1stUfdmdcjarbYJEniKIq6gY/Aw+zWHAC+p2labGpqiorFYgGYCEzN7oQdQClN07O1/EfDyGgC0ALMBdYAi4FyK+4H3gLPsxfR1zRNi+NP7nH5J+QntnXe5B5mpfQAAAAASUVORK5CYII=">
 
 <!-- CSS -->
-<link rel="stylesheet" type="text/css" href="../nimdoc.out.css?v=2.2.12">
+<link rel="stylesheet" type="text/css" href="../nimdoc.out.css?v=2.4.4">
 
 <!-- JS -->
-<script type="text/javascript" src="../dochack.js?v=2.2.12"></script>
+<script type="text/javascript" src="../dochack.js?v=2.4.4"></script>
 </head>
 <body>
   <div class="document" id="documentId">
@@ -31,28 +31,34 @@
       <div class="row">
   <div class="three columns">
     <div class="theme-select-wrapper">
-      <label for="theme-select">Theme:&nbsp;</label>
-      <select id="theme-select" onchange="setTheme(this.value)">
-        <option value="auto">🌗 Match OS</option>
-        <option value="dark">🌑 Dark</option>
-        <option value="light">🌕 Light</option>
-      </select>
-    </div>
+  <label for="theme-select">Theme:&nbsp;</label>
+  <select id="theme-select" onchange="setTheme(this.value)">
+    <option value="auto">🌗 Match OS</option>
+    <option value="dark">🌑 Dark</option>
+    <option value="light">🌕 Light</option>
+  </select>
+</div>
+
     <div id="global-links">
-      <ul class="simple">
-        <li><a id="indexLink" href="../theindex.html">Index</a></li>
-      </ul>
-    </div>
-    <div id="searchInputDiv">
-      Search: <input type="search" id="searchInput" oninput="search()"/>
-    </div>
-    <div>
-      Group by:
-      <select onchange="groupBy(this.value)">
-        <option value="section">Section</option>
-        <option value="type">Type</option>
-      </select>
-    </div>
+  
+  <ul class="simple">
+  <li><a id="indexLink" href="../theindex.html">Index</a></li>
+</ul>
+
+</div>
+
+      <div id="searchInputDiv">
+  Search: <input type="search" id="searchInput" oninput="search()"/>
+</div>
+
+    <div class="search-groupby">
+  Group by:
+  <select onchange="groupBy(this.value)">
+    <option value="section">Section</option>
+    <option value="type">Type</option>
+  </select>
+</div>
+
     <ul class="simple simple-toc" id="toc-list">
   <li>
   <a class="reference reference-toplevel" href="#6" id="56">Imports</a>
@@ -100,11 +106,9 @@
     let insertCode = (cellPos and 0x00000018) + (sym shr 3 and 7)
     let co = copyOff[copyCode]
     lut[sym].copyLenExtraBits = kCopyExtra[copyCode]
-    lut[sym].context = if (
-      4 &lt; co): 3'u8 else: uint8(int(co) - 2)
+    lut[sym].context = if (4 &lt; co): 3'u8 else: uint8(int(co) - 2)
     lut[sym].copyLenOffset = co
-    lut[sym].distanceCode = if (
-      2 &lt;= cellIdx): -1'i8 else: 0'i8
+    lut[sym].distanceCode = if (2 &lt;= cellIdx): -1'i8 else: 0'i8
     lut[sym].insertLenExtraBits = kInsertExtra[insertCode]
     lut[sym].insertLenOffset = insertOff[insertCode]
   lut">kCmdLut</a></li>
@@ -117,19 +121,19 @@
     <summary><a class="reference reference-toplevel" href="#10" id="60">Consts</a></summary>
     <ul class="simple simple-toc-section">
       <li><a class="reference" href="#kBlockLengthPrefixCode" title="kBlockLengthPrefixCode: array[26, BrotliPrefixCodeRange] = [
-    (offset: 1'u, nbits: 2'u), (offset: 5'u, nbits: 2'u),
-    (offset: 9'u, nbits: 2'u), (offset: 13'u, nbits: 2'u),
-    (offset: 17'u, nbits: 3'u), (offset: 25'u, nbits: 3'u),
-    (offset: 33'u, nbits: 3'u), (offset: 41'u, nbits: 3'u),
-    (offset: 49'u, nbits: 4'u), (offset: 65'u, nbits: 4'u),
-    (offset: 81'u, nbits: 4'u), (offset: 97'u, nbits: 4'u),
-    (offset: 113'u, nbits: 5'u), (offset: 145'u, nbits: 5'u),
-    (offset: 177'u, nbits: 5'u), (offset: 209'u, nbits: 5'u),
-    (offset: 241'u, nbits: 6'u), (offset: 305'u, nbits: 6'u),
-    (offset: 369'u, nbits: 7'u), (offset: 497'u, nbits: 8'u),
-    (offset: 753'u, nbits: 9'u), (offset: 1265'u, nbits: 10'u),
-    (offset: 2289'u, nbits: 11'u), (offset: 4337'u, nbits: 12'u),
-    (offset: 8433'u, nbits: 13'u), (offset: 16625'u, nbits: 24'u)]">kBlockLengthPrefixCode</a></li>
+    (offset: 1'u16, nbits: 2'u8), (offset: 5'u16, nbits: 2'u8),
+    (offset: 9'u16, nbits: 2'u8), (offset: 13'u16, nbits: 2'u8),
+    (offset: 17'u16, nbits: 3'u8), (offset: 25'u16, nbits: 3'u8),
+    (offset: 33'u16, nbits: 3'u8), (offset: 41'u16, nbits: 3'u8),
+    (offset: 49'u16, nbits: 4'u8), (offset: 65'u16, nbits: 4'u8),
+    (offset: 81'u16, nbits: 4'u8), (offset: 97'u16, nbits: 4'u8),
+    (offset: 113'u16, nbits: 5'u8), (offset: 145'u16, nbits: 5'u8),
+    (offset: 177'u16, nbits: 5'u8), (offset: 209'u16, nbits: 5'u8),
+    (offset: 241'u16, nbits: 6'u8), (offset: 305'u16, nbits: 6'u8),
+    (offset: 369'u16, nbits: 7'u8), (offset: 497'u16, nbits: 8'u8),
+    (offset: 753'u16, nbits: 9'u8), (offset: 1265'u16, nbits: 10'u8),
+    (offset: 2289'u16, nbits: 11'u8), (offset: 4337'u16, nbits: 12'u8),
+    (offset: 8433'u16, nbits: 13'u8), (offset: 16625'u16, nbits: 24'u8)]">kBlockLengthPrefixCode</a></li>
 
     </ul>
   </details>
@@ -197,11 +201,9 @@
     <span class="Keyword">let</span> <span class="Identifier">insertCode</span> <span class="Other">=</span> <span class="Other">(</span><span class="Identifier">cellPos</span> <span class="Identifier">and</span> <span class="DecNumber">0x00000018</span><span class="Other">)</span> <span class="Operator">+</span> <span class="Other">(</span><span class="Identifier">sym</span> <span class="Identifier">shr</span> <span class="DecNumber">3</span> <span class="Identifier">and</span> <span class="DecNumber">7</span><span class="Other">)</span>
     <span class="Keyword">let</span> <span class="Identifier">co</span> <span class="Other">=</span> <span class="Identifier">copyOff</span><span class="Other">[</span><span class="Identifier">copyCode</span><span class="Other">]</span>
     <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">copyLenExtraBits</span> <span class="Other">=</span> <span class="Identifier">kCopyExtra</span><span class="Other">[</span><span class="Identifier">copyCode</span><span class="Other">]</span>
-    <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">context</span> <span class="Other">=</span> <span class="Keyword">if</span> <span class="Other">(</span>
-      <span class="DecNumber">4</span> <span class="Operator">&lt;</span> <span class="Identifier">co</span><span class="Other">)</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Keyword"> else</span><span class="Other">:</span> <span class="Identifier">uint8</span><span class="Other">(</span><span class="Identifier">int</span><span class="Other">(</span><span class="Identifier">co</span><span class="Other">)</span> <span class="Operator">-</span> <span class="DecNumber">2</span><span class="Other">)</span>
+    <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">context</span> <span class="Other">=</span> <span class="Keyword">if</span> <span class="Other">(</span><span class="DecNumber">4</span> <span class="Operator">&lt;</span> <span class="Identifier">co</span><span class="Other">)</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Keyword"> else</span><span class="Other">:</span> <span class="Identifier">uint8</span><span class="Other">(</span><span class="Identifier">int</span><span class="Other">(</span><span class="Identifier">co</span><span class="Other">)</span> <span class="Operator">-</span> <span class="DecNumber">2</span><span class="Other">)</span>
     <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">copyLenOffset</span> <span class="Other">=</span> <span class="Identifier">co</span>
-    <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">distanceCode</span> <span class="Other">=</span> <span class="Keyword">if</span> <span class="Other">(</span>
-      <span class="DecNumber">2</span> <span class="Operator">&lt;=</span> <span class="Identifier">cellIdx</span><span class="Other">)</span><span class="Other">:</span> <span class="DecNumber">-1'i8</span><span class="Keyword"> else</span><span class="Other">:</span> <span class="DecNumber">0'i8</span>
+    <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">distanceCode</span> <span class="Other">=</span> <span class="Keyword">if</span> <span class="Other">(</span><span class="DecNumber">2</span> <span class="Operator">&lt;=</span> <span class="Identifier">cellIdx</span><span class="Other">)</span><span class="Other">:</span> <span class="DecNumber">-1'i8</span><span class="Keyword"> else</span><span class="Other">:</span> <span class="DecNumber">0'i8</span>
     <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">insertLenExtraBits</span> <span class="Other">=</span> <span class="Identifier">kInsertExtra</span><span class="Other">[</span><span class="Identifier">insertCode</span><span class="Other">]</span>
     <span class="Identifier">lut</span><span class="Other">[</span><span class="Identifier">sym</span><span class="Other">]</span><span class="Other">.</span><span class="Identifier">insertLenOffset</span> <span class="Other">=</span> <span class="Identifier">insertOff</span><span class="Other">[</span><span class="Identifier">insertCode</span><span class="Other">]</span>
   <span class="Identifier">lut</span></pre></dt>
@@ -219,19 +221,19 @@
   <dl class="item">
     <div id="kBlockLengthPrefixCode">
   <dt><pre><a href="#kBlockLengthPrefixCode"><span class="Identifier">kBlockLengthPrefixCode</span></a><span class="Other">:</span> <span class="Identifier">array</span><span class="Other">[</span><span class="DecNumber">26</span><span class="Other">,</span> <a href="constants.html#BrotliPrefixCodeRange"><span class="Identifier">BrotliPrefixCodeRange</span></a><span class="Other">]</span> <span class="Other">=</span> <span class="Other">[</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">1'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">5'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">9'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">13'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">17'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">25'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">33'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">41'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">49'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">65'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">81'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">97'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">113'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">145'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">177'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">209'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">241'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">6'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">305'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">6'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">369'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">7'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">497'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">8'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">753'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">9'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">1265'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">10'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">2289'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">11'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">4337'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">12'u</span><span class="Other">)</span><span class="Other">,</span>
-    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">8433'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">13'u</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">16625'u</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">24'u</span><span class="Other">)</span><span class="Other">]</span></pre></dt>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">1'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">5'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">9'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">13'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">2'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">17'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">25'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">33'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">41'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">3'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">49'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">65'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">81'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">97'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">4'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">113'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">145'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">177'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">209'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">5'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">241'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">6'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">305'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">6'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">369'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">7'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">497'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">8'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">753'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">9'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">1265'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">10'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">2289'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">11'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">4337'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">12'u8</span><span class="Other">)</span><span class="Other">,</span>
+    <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">8433'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">13'u8</span><span class="Other">)</span><span class="Other">,</span> <span class="Other">(</span><span class="Identifier">offset</span><span class="Other">:</span> <span class="DecNumber">16625'u16</span><span class="Other">,</span> <span class="Identifier">nbits</span><span class="Other">:</span> <span class="DecNumber">24'u8</span><span class="Other">)</span><span class="Other">]</span></pre></dt>
   <dd>
     
     
@@ -248,7 +250,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-10-26 20:01:36 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-23 15:28:07 UTC</small>
       </div>
     </div>
   </div>

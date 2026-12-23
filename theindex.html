@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QQQEwksSS9ZWwAAAk1JREFUWMPtll2ITVEUx39nn/O7Y5qR8f05wtCUUr6ZIS++8pEnkZInPImneaCQ5METNdOkeFBKUhMPRIkHKfEuUZSUlGlKPN2TrgfncpvmnntnmlEyq1Z7t89/rf9a6+y99oZxGZf/XeIq61EdtgKXgdXA0xrYAvBjOIF1AI9zvjcC74BSpndrJPkBWDScTF8Aa4E3wDlgHbASaANmVqlcCnwHvgDvgVfAJ+AikAAvgfVZwLnSVZHZaOuKoQi3ZOMi4NkYkpe1p4J7A8BpYAD49hfIy/oqG0+hLomiKP2L5L+1ubn5115S+3OAn4EnwBlgMzCjyt6ZAnQCJ4A7wOs88iRJHvw50HoujuPBoCKwHWiosy8MdfZnAdcHk8dxXFJ3VQbQlCTJvRBCGdRbD4M6uc5glpY3eAihpN5S5w12diSEcCCEcKUO4ljdr15T76ur1FDDLIQQ3qv71EdDOe3Kxj3leRXyk+pxdWnFWod6Wt2bY3de3aSuUHcPBVimHs7mK9WrmeOF6lR1o9qnzskh2ar2qm1qizpfXaPeVGdlmGN5pb09qMxz1Xb1kLqgzn1RyH7JUXW52lr5e/Kqi9qpto7V1atuUzfnARrV7jEib1T76gG2qxdGmXyiekkt1GswPTtek0aBfJp6YySGBfWg2tPQ0FAYgf1stUfdmdcjarbYJEniKIq6gY/Aw+zWHAC+p2labGpqiorFYgGYCEzN7oQdQClN07O1/EfDyGgC0ALMBdYAi4FyK+4H3gLPsxfR1zRNi+NP7nH5J+QntnXe5B5mpfQAAAAASUVORK5CYII=">
 
 <!-- CSS -->
-<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.2.12">
+<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.4.4">
 
 <!-- JS -->
-<script type="text/javascript" src="dochack.js?v=2.2.12"></script>
+<script type="text/javascript" src="dochack.js?v=2.4.4"></script>
 </head>
 <body>
   <div class="document" id="documentId">
@@ -88,6 +88,10 @@
 <dt><a name="BrotliDecompressBorrowed" href="#BrotliDecompressBorrowed"><span>BrotliDecompressBorrowed:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="decode: proc BrotliDecompressBorrowed(data: openArray[byte]): seq[byte]" href="nbrotli/decode.html#BrotliDecompressBorrowed%2CopenArray%5Bbyte%5D">decode: proc BrotliDecompressBorrowed(data: openArray[byte]): seq[byte]</a></li>
+          </ul></dd>
+<dt><a name="BrotliDecompressInto" href="#BrotliDecompressInto"><span>BrotliDecompressInto:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="decode: proc BrotliDecompressInto(data: openArray[byte]; dst: var seq[byte]): int" href="nbrotli/decode.html#BrotliDecompressInto%2CopenArray%5Bbyte%5D%2Cseq%5Bbyte%5D">decode: proc BrotliDecompressInto(data: openArray[byte]; dst: var seq[byte]): int</a></li>
           </ul></dd>
 <dt><a name="BrotliDistanceCodeLimit" href="#BrotliDistanceCodeLimit"><span>BrotliDistanceCodeLimit:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -289,6 +293,10 @@
           <li><a class="reference external"
           data-doc-search-tag="encode_store: proc compressStore(data: string; wbits = 16): string" href="nbrotli/encode_store.html#compressStore%2Cstring%2Cint">encode_store: proc compressStore(data: string; wbits = 16): string</a></li>
           </ul></dd>
+<dt><a name="compressStoreInto" href="#compressStoreInto"><span>compressStoreInto:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="encode_store: proc compressStoreInto(data: openArray[byte]; dst: var seq[byte]; wbits = 16): int" href="nbrotli/encode_store.html#compressStoreInto%2CopenArray%5Bbyte%5D%2Cseq%5Bbyte%5D%2Cint">encode_store: proc compressStoreInto(data: openArray[byte]; dst: var seq[byte]; wbits = 16): int</a></li>
+          </ul></dd>
 <dt><a name="compressStoreToString" href="#compressStoreToString"><span>compressStoreToString:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="encode_store: proc compressStoreToString(data: openArray[byte]; wbits = 16): string" href="nbrotli/encode_store.html#compressStoreToString%2CopenArray%5Bbyte%5D%2Cint">encode_store: proc compressStoreToString(data: openArray[byte]; wbits = 16): string</a></li>
@@ -410,6 +418,10 @@
 <dt><a name="decompressIncremental" href="#decompressIncremental"><span>decompressIncremental:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="decoder: proc decompressIncremental(data: openArray[byte]; chunkSizes: seq[int]): seq[byte]" href="nbrotli/decoder.html#decompressIncremental%2CopenArray%5Bbyte%5D%2Cseq%5Bint%5D">decoder: proc decompressIncremental(data: openArray[byte]; chunkSizes: seq[int]): seq[byte]</a></li>
+          </ul></dd>
+<dt><a name="decompressInto" href="#decompressInto"><span>decompressInto:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="nbrotli: proc decompressInto(data: openArray[byte]; dst: var seq[byte]): int" href="index.html#decompressInto%2CopenArray%5Bbyte%5D%2Cseq%5Bbyte%5D">nbrotli: proc decompressInto(data: openArray[byte]; dst: var seq[byte]): int</a></li>
           </ul></dd>
 <dt><a name="decompressToString" href="#decompressToString"><span>decompressToString:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -941,7 +953,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-10-26 20:01:37 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-23 15:28:09 UTC</small>
       </div>
     </div>
   </div>
